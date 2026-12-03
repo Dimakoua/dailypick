@@ -449,6 +449,18 @@ export default {
             return Response.redirect(requestUrl.toString(), 301);
         }
 
+        // Normalize extensionless app/hub paths to trailing-slash canonical URLs (e.g. /apps/ballgame -> /apps/ballgame/)
+        if (
+            request.method === 'GET' &&
+            requestUrl.pathname.length > 1 &&
+            !requestUrl.pathname.endsWith('/') &&
+            !requestUrl.pathname.startsWith('/api/') &&
+            !requestUrl.pathname.includes('.')
+        ) {
+            requestUrl.pathname += '/';
+            return Response.redirect(requestUrl.toString(), 301);
+        }
+
         const response = await router.handle(request, env, ctx);
         if (response && response.status !== 404) { // Added null/undefined check for response
             return response;
