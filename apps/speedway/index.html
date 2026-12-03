@@ -65,451 +65,634 @@ headExtra: |
   </script>
 ---
 <main id="main" data-page-type="standup" class="app-shell">
-            <div class="app-card">
-                <h1>🏁 Speedway Racer 🏁</h1>
-                <p class="app-subheading">A fast-paced random name picker to energize your team meetings and stand-ups.
-                </p>
+    <div class="app-card speedway-card">
+        <header class="speedway-header">
+            <div class="speedway-title-group">
+                <h1>🏁 Speedway Racer</h1>
+                <p class="app-subheading">A fast-paced random name picker to energize your team meetings and stand-ups.</p>
+            </div>
+            <div id="raceStatusPill" class="race-status-pill" aria-live="polite">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="raceStatusText">Ready</span>
+            </div>
+        </header>
 
-                <div class="game-layout">
-                    <div aria-label="Racing track" id="track-container">
-                        <div id="start-line"></div>
-                        <div id="finish-line-visual"></div>
-                        <!-- Racers injected by JS -->
-                    </div>
-
-                    <div aria-atomic="true" aria-live="polite" id="results-area">
-                        <h2>Race Results</h2>
-                        <button class="pip-trigger" data-pip-exclude="#speedwayPipBtn" data-pip-height="420"
-                            data-pip-target="#results-area" data-pip-title="Speedway Results" data-pip-width="320"
-                            id="speedwayPipBtn" type="button">Pop-out Results</button>
-                        <ol id="standupOrderList"></ol>
-                    </div>
+        <div class="controls-toolbar" role="region" aria-label="Race controls">
+            <div class="speedway-controls">
+                <div class="control-group">
+                    <label for="trackStyleSelect">Track Theme</label>
+                    <select id="trackStyleSelect" class="track-style-select">
+                        <option value="classic">🏟️ Classic</option>
+                        <option value="night">🌌 Night</option>
+                        <option value="sunset">🌅 Sunset</option>
+                        <option value="forest">🌲 Forest</option>
+                        <option value="ocean">🌊 Ocean</option>
+                        <option value="desert">🏜️ Desert</option>
+                        <option value="snow">❄️ Arctic</option>
+                        <option value="neon">🕹️ Neon Arcade</option>
+                    </select>
                 </div>
 
-                <div class="controls-container">
-                    <div class="speedway-controls">
-                        <div class="control-group">
-                            <label for="trackStyleSelect">Track Theme</label>
-                            <select id="trackStyleSelect" class="track-style-select">
-                                <option value="classic">🏟️ Classic</option>
-                                <option value="night">🌌 Night</option>
-                                <option value="sunset">🌅 Sunset</option>
-                                <option value="forest">🌲 Forest</option>
-                            </select>
-                        </div>
-
-                        <div class="control-group">
-                            <label for="vehicleStyleSelect">Racer Type</label>
-                            <select id="vehicleStyleSelect" class="track-style-select">
-                                <option value="turtle">🐢 Turtles</option>
-                                <option value="skier">⛷ Skiers</option>
-                                <option value="car">🏎️ Race Cars</option>
-                                <option value="rocket">🚀 Rockets</option>
-                                <option value="cat">🐈 Cats</option>
-                                <option value="ghost">👻 Ghosts</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="action-buttons">
-                        <button id="startRaceBtn" class="app-button">🚀 Start the Race!</button>
-                        <a href="/apps/roster/" class="app-button app-button--secondary">⚙️ Edit Racers</a>
-                        <button class="app-button app-button--secondary game-pip-trigger" type="button"
-                            data-game-pip-target=".app-card"
-                            data-game-pip-exclude=".seo-content-area, .pip-trigger, .game-pip-trigger"
-                            data-game-pip-title="🏁 Speedway Racer"
-                            data-game-pip-width="1020"
-                            data-game-pip-height="700">🪟 Pop-out Game</button>
-                    </div>
+                <div class="control-group">
+                    <label for="vehicleStyleSelect">Racer Type</label>
+                    <select id="vehicleStyleSelect" class="track-style-select">
+                        <option value="turtle">🐢 Turtles</option>
+                        <option value="skier">⛷ Skiers</option>
+                        <option value="car">🏎️ Race Cars</option>
+                        <option value="rocket">🚀 Rockets</option>
+                        <option value="cat">🐈 Cats</option>
+                        <option value="ghost">👻 Ghosts</option>
+                        <option value="horse">🐎 Horses</option>
+                        <option value="dragon">🐉 Dragons</option>
+                        <option value="unicorn">🦄 Unicorns</option>
+                        <option value="bike">🚴 Cyclists</option>
+                        <option value="alien">🛸 UFOs</option>
+                        <option value="dog">🐕 Dogs</option>
+                    </select>
                 </div>
             </div>
 
-            <div class="seo-content-area glass-card">
-
-      <h2>Speedway Racer – The Ultimate Turtle Race Name Picker</h2>
-      <p>Our Speedway Racer is completely ad-free, loads in under 1 second, and requires no sign-ups. Because it is a 100% browser-native client with zero tracking cookies, it perfectly respects your privacy while allowing you to instantly share your custom configurations via a simple URL link. I built this tool based on my own need for a fast, reliable, and privacy-focused solution.</p>
-
-      <h2>Table of Contents</h2>
-      <p>This comprehensive Table of Contents provides a clear, incredibly organized, and highly efficient breakdown of all the essential sections featured in this informative guide. It reliably enables you to seamlessly navigate directly to the specific information you are looking for, guaranteeing an incredibly smooth reading experience.</p>
-      <ul>
-        <li><a href="#what-is-tool">1. What Is the Speedway Racer?</a></li>
-        <li><a href="#how-to-use">2. How Do You Use the Speedway Racer?</a></li>
-        <li><a href="#customization-features">3. What Customization Features Are Available?</a></li>
-        <li><a href="#feature-specific">4. How Does a Stand-Up Order Game Improve Your Experience?</a></li>
-        <li><a href="#sharing-exporting">5. How Can You Share and Export Results?</a></li>
-        <li><a href="#why-use">6. Why Should You Use a Turtle Race Name Picker?</a></li>
-        <li><a href="#faq">7. Frequently Asked Questions</a></li>
-        <li><a href="#alternative-tools">8. What Are the Best Alternative Tools?</a></li>
-      </ul>
-
-      <h2 id="what-is-tool">1. What Is the Speedway Racer?</h2>
-      <p>The Speedway Racer is a wildly entertaining, highly visual utility intentionally designed to randomize group selections through a thrilling virtual race. It brilliantly replaces boring random number generators with adorable racing turtles, instantly transforming mundane team selection processes into highly anticipated, deeply engaging daily events.</p>
-      <p>It acts as the perfect hybrid meeting companion, effortlessly combining complete algorithmic fairness with genuinely joyful animations to definitively decide team speaking orders.</p>
-
-      <h2 id="how-to-use">2. How Do You Use the Speedway Racer?</h2>
-      <p>Operating the race is incredibly simple. The meeting host imports the team list and clicks launch. As the animated race concludes, the final finishing order automatically dictates exactly who speaks next, turning the usually dull agenda process into a fun, suspenseful spectator activity.</p>
-      <ol>
-        <li>Import or manually enter your team member names.</li>
-        <li>Click the start button to initiate the racing animation.</li>
-      </ol>
-      <div class="seo-grid">
-        <figure>
-          <img src="/assets/images/speedway/speedway_list.png" alt="Speedway Racer participant list" loading="lazy" decoding="async"  width="580" height="630" />
-          <figcaption>Load your full team list directly into the participant panel.</figcaption>
-        </figure>
-        <figure>
-          <img src="/assets/images/speedway/speedway_theme.png" alt="Speedway Racer theme selection options" loading="lazy" decoding="async"  width="604" height="248" />
-          <figcaption>Customize your race by selecting your favorite visual theme.</figcaption>
-        </figure>
-        <figure>
-          <img src="/assets/images/speedway/speedway_pip.png" alt="Speedway Racer running in a picture-in-picture window" loading="lazy" decoding="async"  width="816" height="528" />
-          <figcaption>Pop the game out into a floating window during meetings.</figcaption>
-        </figure>
-      </div>
-      <ol start="3">
-        <li>Watch the incredibly fun, unpredictable turtle race unfold.</li>
-        <li>Use the final finishing leaderboard to dictate the meeting order.</li>
-      </ol>
-
-      <h2 id="customization-features">3. What Customization Features Are Available?</h2>
-      <p>The platform provides fantastic visual and auditory flexibility. You can experience the joy of incredibly fun racing animations coupled with engaging sound effects. Furthermore, it boasts robust real-time multiplayer syncing capabilities and a comprehensive stand-up leaderboard that seamlessly tracks long-term team participation statistics.</p>
-      <ul>
-        <li>Exciting turtle race visualization</li>
-        <li>Real-time multiplayer synchronization</li>
-        <li>Comprehensive stand-up stats and leaderboards</li>
-      </ul>
-
-      <h2 id="feature-specific">4. How Does a Stand-Up Order Game Improve Your Experience?</h2>
-      <p>A dedicated stand-up order game dramatically improves team morale by completely removing the awkward daily silence of deciding who speaks first. I explicitly built Speedway Racer to completely transform incredibly boring daily agile stand-ups into highly engaging, randomized events that the team actually anticipates.</p>
-
-      <h2 id="sharing-exporting">5. How Can You Share and Export Results?</h2>
-      <p>Sharing the experience is flawlessly executed via the multiplayer sync link, allowing all remote participants to actively spectate the identical race in real-time. Post-race, the final generated leaderboard can easily be copied directly to your clipboard for permanent placement in meeting notes.</p>
-
-      <h2 id="why-use">6. Why Should You Use a Turtle Race Name Picker?</h2>
-      <p>You should absolutely rely on this incredibly visual picker to deliberately inject necessary joy into repetitive remote routines. It guarantees unquestionable fairness when picking winners or assigning tasks, while successfully forcing distracted team members to actively pay close attention during critical morning syncs.</p>
-      <ul>
-        <li>Randomizing speaking order for daily stand-ups</li>
-        <li>Serving as a fun remote meeting icebreaker</li>
-        <li>Picking a random winner for a team raffle</li>
-        <li>Engaging students in classroom activities</li>
-        <li>Adding excitement to any selection process</li>
-      </ul>
-
-      <h2 id="faq">7. Frequently Asked Questions</h2>
-      <p>This frequently asked questions section is highly optimized to provide extremely rapid, straightforward answers to the most common user inquiries. It effectively addresses fundamental concerns regarding the application's overall cost, mobile device compatibility, and rigorous data security, guaranteeing complete user confidence.</p>
-      <div itemscope itemtype="https://schema.org/FAQPage">
-        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-          <h3 itemprop="name">Is this speedway racer totally free?</h3>
-          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-            <p itemprop="text">Yes, the core racing experience is entirely free to launch, ensuring your team can easily enjoy fairer, significantly more fun meetings.</p>
-          </div>
+            <div class="action-buttons">
+                <button id="startRaceBtn" class="app-button speedway-start-btn" type="button">🚀 Start Race!</button>
+                <button id="shuffleLanesBtn" class="app-button app-button--secondary" type="button" title="Shuffle starting lanes">🔀 Shuffle</button>
+                <a href="/apps/roster/" class="app-button app-button--secondary">⚙️ Edit Racers</a>
+                <button class="app-button app-button--secondary game-pip-trigger" type="button"
+                    data-game-pip-target=".app-card"
+                    data-game-pip-exclude=".seo-content-area, .pip-trigger, .game-pip-trigger"
+                    data-game-pip-title="🏁 Speedway Racer" data-game-pip-width="1020" data-game-pip-height="700">🪟
+                    Pop-out</button>
+            </div>
         </div>
-        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-          <h3 itemprop="name">Can I use the random name picker on mobile?</h3>
-          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-            <p itemprop="text">Absolutely. The delightful racing animations and interface are completely responsive, working flawlessly across all modern smartphone and tablet browsers.</p>
-          </div>
+
+        <div class="game-layout">
+            <div aria-label="Racing track" id="track-container" role="region">
+                <div id="start-line" aria-hidden="true"><span class="gate-label">START</span></div>
+                <div id="finish-line-visual" aria-hidden="true"><span class="gate-label">FINISH</span></div>
+                <!-- Racers injected by JS -->
+            </div>
+
+            <aside aria-atomic="false" aria-live="polite" id="results-area">
+                <div class="results-header">
+                    <h2>🏆 Results</h2>
+                    <button class="pip-trigger" data-pip-exclude="#speedwayPipBtn, #copyResultsBtn" data-pip-height="420"
+                        data-pip-target="#results-area" data-pip-title="Speedway Results" data-pip-width="320"
+                        id="speedwayPipBtn" type="button">🪟 Pop-out</button>
+                </div>
+                <p id="resultsEmptyState" class="results-empty">Hit <strong>Start Race!</strong> to determine the speaking order.</p>
+                <ol id="standupOrderList"></ol>
+                <button id="copyResultsBtn" class="copy-results-btn" type="button" hidden>📋 Copy Order</button>
+            </aside>
         </div>
-        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-          <h3 itemprop="name">Is this agile icebreaker secure?</h3>
-          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-            <p itemprop="text">Yes. The multiplayer sync connections are heavily secured, and absolutely no personal meeting data is permanently stored on external database servers.</p>
-          </div>
+    </div>
+
+    <div class="seo-content-area glass-card">
+
+        <h2>Speedway Racer – The Ultimate Turtle Race Name Picker</h2>
+        <p>Our Speedway Racer is completely ad-free, loads in under 1 second, and requires no sign-ups. Because it is a
+            100% browser-native client with zero tracking cookies, it perfectly respects your privacy while allowing you
+            to instantly share your custom configurations via a simple URL link. I built this tool based on my own need
+            for a fast, reliable, and privacy-focused solution.</p>
+
+        <h2>Table of Contents</h2>
+        <p>This comprehensive Table of Contents provides a clear, incredibly organized, and highly efficient breakdown
+            of all the essential sections featured in this informative guide. It reliably enables you to seamlessly
+            navigate directly to the specific information you are looking for, guaranteeing an incredibly smooth reading
+            experience.</p>
+        <ul>
+            <li><a href="#what-is-tool">1. What Is the Speedway Racer?</a></li>
+            <li><a href="#how-to-use">2. How Do You Use the Speedway Racer?</a></li>
+            <li><a href="#customization-features">3. What Customization Features Are Available?</a></li>
+            <li><a href="#feature-specific">4. How Does a Stand-Up Order Game Improve Your Experience?</a></li>
+            <li><a href="#sharing-exporting">5. How Can You Share and Export Results?</a></li>
+            <li><a href="#why-use">6. Why Should You Use a Turtle Race Name Picker?</a></li>
+            <li><a href="#faq">7. Frequently Asked Questions</a></li>
+            <li><a href="#alternative-tools">8. What Are the Best Alternative Tools?</a></li>
+        </ul>
+
+        <h2 id="what-is-tool">1. What Is the Speedway Racer?</h2>
+        <p>The Speedway Racer is a wildly entertaining, highly visual utility intentionally designed to randomize group
+            selections through a thrilling virtual race. It brilliantly replaces boring random number generators with
+            adorable racing turtles, instantly transforming mundane team selection processes into highly anticipated,
+            deeply engaging daily events.</p>
+        <p>It acts as the perfect hybrid meeting companion, effortlessly combining complete algorithmic fairness with
+            genuinely joyful animations to definitively decide team speaking orders.</p>
+
+        <h2 id="how-to-use">2. How Do You Use the Speedway Racer?</h2>
+        <p>Operating the race is incredibly simple. The meeting host imports the team list and clicks launch. As the
+            animated race concludes, the final finishing order automatically dictates exactly who speaks next, turning
+            the usually dull agenda process into a fun, suspenseful spectator activity.</p>
+        <ol>
+            <li>Import or manually enter your team member names.</li>
+            <li>Click the start button to initiate the racing animation.</li>
+        </ol>
+        <div class="seo-grid">
+            <figure>
+                <img src="/assets/images/speedway/speedway_list.png" alt="Speedway Racer participant list"
+                    loading="lazy" decoding="async" width="580" height="630" />
+                <figcaption>Load your full team list directly into the participant panel.</figcaption>
+            </figure>
+            <figure>
+                <img src="/assets/images/speedway/speedway_theme.png" alt="Speedway Racer theme selection options"
+                    loading="lazy" decoding="async" width="604" height="248" />
+                <figcaption>Customize your race by selecting your favorite visual theme.</figcaption>
+            </figure>
+            <figure>
+                <img src="/assets/images/speedway/speedway_pip.png"
+                    alt="Speedway Racer running in a picture-in-picture window" loading="lazy" decoding="async"
+                    width="816" height="528" />
+                <figcaption>Pop the game out into a floating window during meetings.</figcaption>
+            </figure>
         </div>
-      </div>
+        <ol start="3">
+            <li>Watch the incredibly fun, unpredictable turtle race unfold.</li>
+            <li>Use the final finishing leaderboard to dictate the meeting order.</li>
+        </ol>
 
-      <h2 id="alternative-tools">8. What Are the Best Alternative Tools?</h2>
-      <p>If you desire an incredibly fast-paced, actively competitive game instead of a passive spectator race to determine your team's speaking order, you must try our classic <a href="/apps/snowball-fight/">Snowball Fight</a>. It actively forces participants to battle it out to secure the top agenda spot!</p>
+        <h2 id="customization-features">3. What Customization Features Are Available?</h2>
+        <p>The platform provides fantastic visual and auditory flexibility. You can experience the joy of incredibly fun
+            racing animations coupled with engaging sound effects. Furthermore, it boasts robust real-time multiplayer
+            syncing capabilities and a comprehensive stand-up leaderboard that seamlessly tracks long-term team
+            participation statistics.</p>
+        <ul>
+            <li>Exciting turtle race visualization</li>
+            <li>Real-time multiplayer synchronization</li>
+            <li>Comprehensive stand-up stats and leaderboards</li>
+        </ul>
 
-    </main>
-        
+        <h2 id="feature-specific">4. How Does a Stand-Up Order Game Improve Your Experience?</h2>
+        <p>A dedicated stand-up order game dramatically improves team morale by completely removing the awkward daily
+            silence of deciding who speaks first. I explicitly built Speedway Racer to completely transform incredibly
+            boring daily agile stand-ups into highly engaging, randomized events that the team actually anticipates.</p>
 
-        <script>
-            "use strict";
+        <h2 id="sharing-exporting">5. How Can You Share and Export Results?</h2>
+        <p>Sharing the experience is flawlessly executed via the multiplayer sync link, allowing all remote participants
+            to actively spectate the identical race in real-time. Post-race, the final generated leaderboard can easily
+            be copied directly to your clipboard for permanent placement in meeting notes.</p>
 
-            /** ====== Config & State (themes removed) ====== */
-            const DEFAULT_NAMES = ['Kate', 'Andre', 'Juan', 'Dmytro', 'Vetura', 'Zachary', 'Lindsay'];
-            const LOCAL_STORAGE_KEY = 'namesList';
+        <h2 id="why-use">6. Why Should You Use a Turtle Race Name Picker?</h2>
+        <p>You should absolutely rely on this incredibly visual picker to deliberately inject necessary joy into
+            repetitive remote routines. It guarantees unquestionable fairness when picking winners or assigning tasks,
+            while successfully forcing distracted team members to actively pay close attention during critical morning
+            syncs.</p>
+        <ul>
+            <li>Randomizing speaking order for daily stand-ups</li>
+            <li>Serving as a fun remote meeting icebreaker</li>
+            <li>Picking a random winner for a team raffle</li>
+            <li>Engaging students in classroom activities</li>
+            <li>Adding excitement to any selection process</li>
+        </ul>
 
-            /** Single cohesive palette */
-            const RACER_PALETTE = ['#e74c3c', '#3498db', '#2ecc71', '#f1c40f', '#9b59b6', '#e67e22'];
+        <h2 id="faq">7. Frequently Asked Questions</h2>
+        <p>This frequently asked questions section is highly optimized to provide extremely rapid, straightforward
+            answers to the most common user inquiries. It effectively addresses fundamental concerns regarding the
+            application's overall cost, mobile device compatibility, and rigorous data security, guaranteeing complete
+            user confidence.</p>
+        <div itemscope itemtype="https://schema.org/FAQPage">
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <h3 itemprop="name">Is this speedway racer totally free?</h3>
+                <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <p itemprop="text">Yes, the core racing experience is entirely free to launch, ensuring your team
+                        can easily enjoy fairer, significantly more fun meetings.</p>
+                </div>
+            </div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <h3 itemprop="name">Can I use the random name picker on mobile?</h3>
+                <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <p itemprop="text">Absolutely. The delightful racing animations and interface are completely
+                        responsive, working flawlessly across all modern smartphone and tablet browsers.</p>
+                </div>
+            </div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <h3 itemprop="name">Is this agile icebreaker secure?</h3>
+                <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <p itemprop="text">Yes. The multiplayer sync connections are heavily secured, and absolutely no
+                        personal meeting data is permanently stored on external database servers.</p>
+                </div>
+            </div>
+        </div>
 
-            let originalNames = [...DEFAULT_NAMES];
-            let racersData = [];
-            let raceInProgress = false;
-            let animationFrameId = null;
+        <h2 id="alternative-tools">8. What Are the Best Alternative Tools?</h2>
+        <p>If you desire an incredibly fast-paced, actively competitive game instead of a passive spectator race to
+            determine your team's speaking order, you must try our classic <a href="/apps/snowball-fight/">Snowball
+                Fight</a>. It actively forces participants to battle it out to secure the top agenda spot!</p>
 
-            /** ====== DOM ====== */
-            const trackContainer = document.getElementById('track-container');
-            const startRaceBtn = document.getElementById('startRaceBtn');
-            const standupOrderList = document.getElementById('standupOrderList');
-            const namesInput = document.getElementById('namesInput');
-            const trackStyleSelect = document.getElementById('trackStyleSelect');
-            const vehicleStyleSelect = document.getElementById('vehicleStyleSelect');
-            const updateNamesBtn = document.getElementById('updateNamesBtn');
-            const syncNamesInput = () => {
-                if (namesInput) {
-                    namesInput.value = originalNames.join('\n');
-                }
-            };
+</main>
 
-            const finishLinePercent = 94;
-            const TRACK_STYLE_KEY = 'speedwayTrackStyle';
-            const VEHICLE_STYLE_KEY = 'speedwayVehicleStyle';
 
-            /** ====== Names storage ====== */
-            function loadNamesFromStorage() {
-                const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
-                if (!stored) {
-                    syncNamesInput();
-                    return;
-                }
-                try {
-                    const parsed = JSON.parse(stored);
-                    if (Array.isArray(parsed) && parsed.length) {
-                        originalNames = [...parsed];
-                    } else {
-                        originalNames = [...DEFAULT_NAMES];
-                    }
-                } catch {
-                    originalNames = [...DEFAULT_NAMES];
-                }
-                syncNamesInput();
-            }
+<script>
+    "use strict";
 
-            function saveNamesToStorage() {
-                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(originalNames));
-            }
+    /** ====== Config & State (themes removed) ====== */
+    const DEFAULT_NAMES = ['Kate', 'Andre', 'Juan', 'Dmytro', 'Vetura', 'Zachary', 'Lindsay'];
+    const LOCAL_STORAGE_KEY = 'namesList';
 
-            /** ====== Racers + Race ====== */
-            function sanitizedParticipants() {
-                return originalNames.map((name) => name.trim()).filter(Boolean);
-            }
+    /** Single cohesive palette */
+    const RACER_PALETTE = ['#e74c3c', '#3498db', '#2ecc71', '#f1c40f', '#9b59b6', '#e67e22'];
 
-            function emitQueueReset() {
-                window.dispatchEvent(new CustomEvent('standup:queue-reset', {
-                    detail: {
-                        source: 'speedway',
-                        participants: sanitizedParticipants(),
-                    },
-                }));
-            }
+    let originalNames = [...DEFAULT_NAMES];
+    let racersData = [];
+    let raceInProgress = false;
+    let animationFrameId = null;
+    let lastFrameTime = 0;
+    let maxTrackTravel = 600;
 
-            function emitQueueUpdate() {
-                const order = Array.from(standupOrderList.children)
-                    .map((entry) => entry.textContent.trim())
-                    .filter(Boolean);
-                const participants = sanitizedParticipants();
-                const completed = Array.from(order);
-                const remaining = participants.filter((name) => !completed.includes(name));
-                window.dispatchEvent(new CustomEvent('standup:queue', {
-                    detail: {
-                        source: 'speedway',
-                        mode: 'auto',
-                        order,
-                        queue: Array.from(order),
-                        participants,
-                        completed,
-                        remaining,
-                        current: order[0] || null,
-                    },
-                }));
-            }
+    /** ====== DOM ====== */
+    const trackContainer = document.getElementById('track-container');
+    const startRaceBtn = document.getElementById('startRaceBtn');
+    const shuffleLanesBtn = document.getElementById('shuffleLanesBtn');
+    const standupOrderList = document.getElementById('standupOrderList');
+    const resultsEmptyState = document.getElementById('resultsEmptyState');
+    const copyResultsBtn = document.getElementById('copyResultsBtn');
+    const raceStatusPill = document.getElementById('raceStatusPill');
+    const raceStatusText = document.getElementById('raceStatusText');
 
-            function applyTrackStyle(style) {
-                const styles = ['classic', 'night', 'sunset', 'forest'];
-                const normalized = styles.includes(style) ? style : 'classic';
-                trackContainer.classList.remove(...styles.map(s => `track-style-${s}`));
-                trackContainer.classList.add(`track-style-${normalized}`);
+    function updateMaxTrackTravel() {
+        if (!trackContainer) return;
+        const styles = getComputedStyle(trackContainer);
+        const startOffset = parseFloat(styles.getPropertyValue('--start-offset')) || 46;
+        const finishOffset = parseFloat(styles.getPropertyValue('--finish-offset')) || 38;
+        const racerWidth = parseFloat(styles.getPropertyValue('--racer-width')) || 132;
+        maxTrackTravel = Math.max(80, trackContainer.clientWidth - startOffset - finishOffset - racerWidth + 12);
+    }
 
-                if (trackStyleSelect) {
-                    trackStyleSelect.value = normalized;
-                }
-            }
-
-            function loadTrackStyle() {
-                const stored = localStorage.getItem(TRACK_STYLE_KEY);
-                applyTrackStyle(stored || 'classic');
-            }
-
-            function saveTrackStyle(style) {
-                localStorage.setItem(TRACK_STYLE_KEY, style);
-                applyTrackStyle(style);
-            }
-
-            function applyVehicleStyle(style) {
-                const styles = ['turtle', 'skier', 'car', 'rocket', 'cat', 'ghost'];
-                const normalized = styles.includes(style) ? style : 'turtle';
-                if (vehicleStyleSelect) {
-                    vehicleStyleSelect.value = normalized;
-                }
-                return normalized;
-            }
-
-            function loadVehicleStyle() {
-                const stored = localStorage.getItem(VEHICLE_STYLE_KEY);
-                return applyVehicleStyle(stored || 'turtle');
-            }
-
-            function saveVehicleStyle(style) {
-                localStorage.setItem(VEHICLE_STYLE_KEY, style);
-                applyVehicleStyle(style);
-            }
-
-            let currentVehicleStyle = 'turtle';
-
-            function getVehicleEmoji(style) {
-                const emojiMap = {
-                    'turtle': '🐢',
-                    'skier': '⛷',
-                    'car': '🏎️',
-                    'rocket': '🚀',
-                    'cat': '🐈',
-                    'ghost': '👻'
-                };
-                return emojiMap[style] || '🐢';
-            }
-
-            function setupRacers() {
-                // Reset DOM + state
-                trackContainer.querySelectorAll('.racer').forEach(el => el.remove());
-                racersData = [];
-                standupOrderList.innerHTML = '';
-                startRaceBtn.disabled = originalNames.length === 0;
-                startRaceBtn.textContent = '🚀 Start Race!';
-
-                if (originalNames.length === 0) {
-                    trackContainer.style.height = '120px';
-                    return;
-                }
-
-                const racerHeight = 34;
-                const verticalGap = 6;
-                const totalHeight = originalNames.length * (racerHeight + verticalGap) - verticalGap;
-                trackContainer.style.height = `${Math.max(150, totalHeight + 30)}px`;
-
-                originalNames.forEach((name, index) => {
-                    const racer = document.createElement('div');
-                    racer.classList.add('racer');
-                    racer.dataset.vehicle = currentVehicleStyle;
-                    const emoji = getVehicleEmoji(currentVehicleStyle);
-
-                    // Get color from palette and calculate hue-rotate for emoji
-                    const color = RACER_PALETTE[index % RACER_PALETTE.length];
-                    // Approximate hue-rotation mapping (starting from typical emoji colors)
-                    const hueRotates = [0, 200, 100, 45, 280, 25]; // Corresponds roughly to red, blue, green, yellow, purple, orange
-                    const hueRotate = hueRotates[index % hueRotates.length];
-
-                    racer.innerHTML = `
-                    <div class="vehicle-body" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)) hue-rotate(${hueRotate}deg) saturate(1.5);">
-                        <span class="racer-emoji">${emoji}</span>
-                    </div>
-                    <span class="racer-name" style="border-left: 4px solid ${color}">${name}</span>
-                `;
-                    // Remove background color from racer container, apply to name if needed or let it be transparent
-                    racer.style.left = '5%';
-                    racer.style.top = `${15 + index * (racerHeight + verticalGap)}px`;
-
-                    trackContainer.appendChild(racer);
-                    racersData.push({
-                        name,
-                        element: racer,
-                        positionPercent: 5,
-                        finished: false,
-                        finishTime: 0
-                    });
-                });
-
-                emitQueueReset();
-            }
-
-            function raceTick() {
-                if (!raceInProgress) return;
-
-                let allFinished = true;
-
-                racersData.forEach((racer) => {
-                    if (racer.finished) return;
-
-                    allFinished = false;
-                    const randomBoost = (Math.random() * 0.25) - 0.05;
-                    racer.positionPercent += randomBoost;
-                    racer.element.style.left = `${racer.positionPercent}%`;
-
-                    if (racer.positionPercent >= finishLinePercent) {
-                        racer.finished = true;
-                        racer.finishTime = performance.now();
-                        racer.element.style.left = `${finishLinePercent}%`;
-                        racer.element.classList.add('finished');
-
-                        const li = document.createElement('li');
-                        li.textContent = racer.name;
-                        li.classList.add('finished-entry');
-                        standupOrderList.appendChild(li);
-                        emitQueueUpdate();
-                    }
-                });
-
-                if (allFinished) {
-                    raceInProgress = false;
-                    startRaceBtn.disabled = false;
-                    startRaceBtn.textContent = '🏁 Race Again!';
-                    cancelAnimationFrame(animationFrameId);
-                } else {
-                    animationFrameId = requestAnimationFrame(raceTick);
-                }
-            }
-
-            /** ====== Interactions ====== */
-            function updateNamesFromInput() {
-                if (!namesInput) return;
-                const input = namesInput.value.trim();
-                const parsed = input
-                    ? input.split(/[\n,]+/).map(n => n.trim()).filter(Boolean)
-                    : [];
-                originalNames = parsed.length ? parsed : [...DEFAULT_NAMES];
-                syncNamesInput();
-                saveNamesToStorage();
-                setupRacers();
-                if (raceInProgress) {
-                    raceInProgress = false;
-                    cancelAnimationFrame(animationFrameId);
-                }
-            }
-
-            if (trackStyleSelect) {
-                trackStyleSelect.addEventListener('change', (event) => {
-                    const value = event.target.value;
-                    saveTrackStyle(value);
-                });
-            }
-
-            if (vehicleStyleSelect) {
-                vehicleStyleSelect.addEventListener('change', (event) => {
-                    const value = event.target.value;
-                    saveVehicleStyle(value);
-                    currentVehicleStyle = value;
-                    setupRacers();
-                });
-            }
-
-            /** ====== Event wiring ====== */
-            startRaceBtn.addEventListener('click', () => {
-                if (raceInProgress) return;
-                raceInProgress = true;
-                startRaceBtn.disabled = true;
-                startRaceBtn.textContent = '🚦 Racing...';
-                setupRacers(); // fresh run each time
-                animationFrameId = requestAnimationFrame(raceTick);
+    if (typeof ResizeObserver !== 'undefined' && trackContainer) {
+        new ResizeObserver(() => {
+            updateMaxTrackTravel();
+            racersData.forEach((racer) => {
+                racer.element.style.transform = `translate3d(${(racer.progress * maxTrackTravel).toFixed(2)}px, 0, 0)`;
             });
+        }).observe(trackContainer);
+    }
+    const trackStyleSelect = document.getElementById('trackStyleSelect');
+    const vehicleStyleSelect = document.getElementById('vehicleStyleSelect');
 
-            if (updateNamesBtn && namesInput) {
-                updateNamesBtn.addEventListener('click', updateNamesFromInput);
+    const TRACK_STYLE_KEY = 'speedwayTrackStyle';
+    const VEHICLE_STYLE_KEY = 'speedwayVehicleStyle';
+    const LANE_HEIGHT = 48;
+    const TRACK_PAD_Y = 12;
+
+    function setRaceStatus(state, text) {
+        if (raceStatusPill) {
+            raceStatusPill.dataset.state = state;
+        }
+        if (raceStatusText) {
+            raceStatusText.textContent = text;
+        }
+    }
+
+    /** ====== Names storage ====== */
+    function loadNamesFromStorage() {
+        const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (!stored) {
+            return;
+        }
+        try {
+            const parsed = JSON.parse(stored);
+            if (Array.isArray(parsed) && parsed.length) {
+                originalNames = [...parsed];
+            } else {
+                originalNames = [...DEFAULT_NAMES];
+            }
+        } catch {
+            originalNames = [...DEFAULT_NAMES];
+        }
+    }
+
+    function saveNamesToStorage() {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(originalNames));
+    }
+
+    /** ====== Racers + Race ====== */
+    function sanitizedParticipants() {
+        return originalNames.map((name) => name.trim()).filter(Boolean);
+    }
+
+    function emitQueueReset() {
+        window.dispatchEvent(new CustomEvent('standup:queue-reset', {
+            detail: {
+                source: 'speedway',
+                participants: sanitizedParticipants(),
+            },
+        }));
+    }
+
+    function emitQueueUpdate() {
+        const order = Array.from(standupOrderList.children)
+            .map((entry) => entry.textContent.trim())
+            .filter(Boolean);
+        const participants = sanitizedParticipants();
+        const completed = Array.from(order);
+        const remaining = participants.filter((name) => !completed.includes(name));
+        window.dispatchEvent(new CustomEvent('standup:queue', {
+            detail: {
+                source: 'speedway',
+                mode: 'auto',
+                order,
+                queue: Array.from(order),
+                participants,
+                completed,
+                remaining,
+                current: order[0] || null,
+            },
+        }));
+    }
+
+    function applyTrackStyle(style) {
+        const styles = ['classic', 'night', 'sunset', 'forest', 'ocean', 'desert', 'snow', 'neon'];
+        const normalized = styles.includes(style) ? style : 'classic';
+        trackContainer.classList.remove(...styles.map(s => `track-style-${s}`));
+        trackContainer.classList.add(`track-style-${normalized}`);
+
+        if (trackStyleSelect) {
+            trackStyleSelect.value = normalized;
+        }
+    }
+
+    function loadTrackStyle() {
+        const stored = localStorage.getItem(TRACK_STYLE_KEY);
+        applyTrackStyle(stored || 'classic');
+    }
+
+    function saveTrackStyle(style) {
+        localStorage.setItem(TRACK_STYLE_KEY, style);
+        applyTrackStyle(style);
+    }
+
+    function applyVehicleStyle(style) {
+        const styles = ['turtle', 'skier', 'car', 'rocket', 'cat', 'ghost', 'horse', 'dragon', 'unicorn', 'bike', 'alien', 'dog'];
+        const normalized = styles.includes(style) ? style : 'turtle';
+        if (vehicleStyleSelect) {
+            vehicleStyleSelect.value = normalized;
+        }
+        return normalized;
+    }
+
+    function loadVehicleStyle() {
+        const stored = localStorage.getItem(VEHICLE_STYLE_KEY);
+        return applyVehicleStyle(stored || 'turtle');
+    }
+
+    function saveVehicleStyle(style) {
+        localStorage.setItem(VEHICLE_STYLE_KEY, style);
+        applyVehicleStyle(style);
+    }
+
+    let currentVehicleStyle = 'turtle';
+
+    function getVehicleEmoji(style) {
+        const emojiMap = {
+            'turtle': '🐢',
+            'skier': '⛷',
+            'car': '🏎️',
+            'rocket': '🚀',
+            'cat': '🐈',
+            'ghost': '👻',
+            'horse': '🐎',
+            'dragon': '🐉',
+            'unicorn': '🦄',
+            'bike': '🚴',
+            'alien': '🛸',
+            'dog': '🐕'
+        };
+        return emojiMap[style] || '🐢';
+    }
+
+    function setupRacers() {
+        // Reset DOM + state
+        trackContainer.querySelectorAll('.racer, .lane-number').forEach(el => el.remove());
+        racersData = [];
+        standupOrderList.innerHTML = '';
+        if (resultsEmptyState) resultsEmptyState.hidden = false;
+        if (copyResultsBtn) {
+            copyResultsBtn.hidden = true;
+            copyResultsBtn.textContent = '📋 Copy Order';
+        }
+        startRaceBtn.disabled = originalNames.length === 0;
+        if (shuffleLanesBtn) shuffleLanesBtn.disabled = originalNames.length < 2;
+        startRaceBtn.textContent = '🚀 Start Race!';
+        setRaceStatus('ready', `Ready · ${originalNames.length} Racers`);
+
+        if (originalNames.length === 0) {
+            trackContainer.style.height = '140px';
+            return;
+        }
+
+        const totalHeight = originalNames.length * LANE_HEIGHT + TRACK_PAD_Y * 2;
+        trackContainer.style.height = `${Math.max(180, totalHeight)}px`;
+
+        originalNames.forEach((name, index) => {
+            const laneNum = document.createElement('span');
+            laneNum.className = 'lane-number';
+            laneNum.setAttribute('aria-hidden', 'true');
+            laneNum.textContent = String(index + 1);
+            laneNum.style.top = `${TRACK_PAD_Y + index * LANE_HEIGHT + LANE_HEIGHT / 2}px`;
+            trackContainer.appendChild(laneNum);
+
+            const racer = document.createElement('div');
+            racer.classList.add('racer');
+            racer.dataset.vehicle = currentVehicleStyle;
+            const emoji = getVehicleEmoji(currentVehicleStyle);
+
+            const color = RACER_PALETTE[index % RACER_PALETTE.length];
+            const hueRotates = [0, 200, 100, 45, 280, 25];
+            const hueRotate = hueRotates[index % hueRotates.length];
+
+            const body = document.createElement('div');
+            body.className = 'vehicle-body';
+            body.style.filter = `drop-shadow(0 4px 6px rgba(0,0,0,0.22)) hue-rotate(${hueRotate}deg) saturate(1.4)`;
+            const emojiSpan = document.createElement('span');
+            emojiSpan.className = 'racer-emoji';
+            emojiSpan.textContent = emoji;
+            body.appendChild(emojiSpan);
+
+            const nameSpan = document.createElement('span');
+            nameSpan.className = 'racer-name';
+            nameSpan.style.setProperty('--racer-color', color);
+            nameSpan.textContent = name;
+
+            racer.appendChild(body);
+            racer.appendChild(nameSpan);
+            racer.style.transform = 'translate3d(0px, 0, 0)';
+            racer.style.top = `${TRACK_PAD_Y + index * LANE_HEIGHT + (LANE_HEIGHT - 36) / 2}px`;
+
+            trackContainer.appendChild(racer);
+            const initialSpeed = 0.13 + Math.random() * 0.06;
+            racersData.push({
+                name,
+                color,
+                element: racer,
+                progress: 0,
+                speed: initialSpeed,
+                targetSpeed: initialSpeed,
+                phaseTimer: 0.15 + Math.random() * 0.45,
+                isSurging: false,
+                finished: false,
+                finishTime: 0
+            });
+        });
+
+        updateMaxTrackTravel();
+        emitQueueReset();
+    }
+
+    function pickNextPhase(racer, leaderProgress) {
+        racer.phaseTimer = 0.25 + Math.random() * 0.45;
+        const roll = Math.random();
+        const inFinalStretch = racer.progress > 0.65;
+        const gapFromLeader = Math.max(0, leaderProgress - racer.progress);
+        // Gentle catch-up bias if trailing, slight ease-off if way ahead
+        const catchUpBoost = Math.min(0.06, gapFromLeader * 0.35);
+
+        if (roll < (inFinalStretch ? 0.28 : 0.24)) {
+            // Turbo surge
+            racer.targetSpeed = 0.20 + Math.random() * 0.06 + catchUpBoost;
+            racer.isSurging = true;
+        } else if (roll < (inFinalStretch ? 0.44 : 0.40)) {
+            // Brief slowdown
+            racer.targetSpeed = 0.085 + Math.random() * 0.04 + catchUpBoost * 0.6;
+            racer.isSurging = false;
+        } else {
+            // Variable cruising
+            racer.targetSpeed = 0.135 + Math.random() * 0.055 + catchUpBoost;
+            racer.isSurging = false;
+        }
+
+        racer.element.classList.toggle('surging', racer.isSurging);
+    }
+
+    function raceTick(now) {
+        if (!raceInProgress) return;
+
+        const dt = lastFrameTime ? Math.min((now - lastFrameTime) / 1000, 0.05) : 0.016;
+        lastFrameTime = now;
+
+        let allFinished = true;
+        let leaderProgress = 0;
+        for (const r of racersData) {
+            if (!r.finished && r.progress > leaderProgress) {
+                leaderProgress = r.progress;
+            }
+        }
+
+        racersData.forEach((racer) => {
+            if (racer.finished) return;
+
+            allFinished = false;
+            racer.phaseTimer -= dt;
+            if (racer.phaseTimer <= 0) {
+                pickNextPhase(racer, leaderProgress);
             }
 
-            /** ====== Init ====== */
-            loadNamesFromStorage();
-            loadTrackStyle();
-            currentVehicleStyle = loadVehicleStyle();
+            // Smooth exponential acceleration/deceleration
+            racer.speed += (racer.targetSpeed - racer.speed) * Math.min(1, dt * 5.5);
+            racer.progress = Math.min(1, racer.progress + racer.speed * dt);
+            racer.element.style.transform = `translate3d(${(racer.progress * maxTrackTravel).toFixed(2)}px, 0, 0)`;
+
+            if (racer.progress >= 1) {
+                racer.finished = true;
+                racer.finishTime = now;
+                racer.isSurging = false;
+                racer.element.classList.remove('surging');
+                racer.element.style.transform = `translate3d(${maxTrackTravel.toFixed(2)}px, 0, 0)`;
+                racer.element.classList.add('finished');
+
+                const rank = standupOrderList.children.length + 1;
+                if (rank <= 3) {
+                    racer.element.dataset.rank = String(rank);
+                }
+
+                if (resultsEmptyState) resultsEmptyState.hidden = true;
+                if (copyResultsBtn) copyResultsBtn.hidden = false;
+
+                const li = document.createElement('li');
+                li.textContent = racer.name;
+                li.classList.add('finished-entry');
+                li.dataset.rank = String(rank);
+                li.style.setProperty('--racer-color', racer.color);
+                standupOrderList.appendChild(li);
+
+                setRaceStatus('racing', `Racing · ${rank}/${racersData.length} Finished`);
+                emitQueueUpdate();
+            }
+        });
+
+        if (allFinished) {
+            raceInProgress = false;
+            lastFrameTime = 0;
+            startRaceBtn.disabled = false;
+            if (shuffleLanesBtn) shuffleLanesBtn.disabled = racersData.length < 2;
+            startRaceBtn.textContent = '🏁 Race Again!';
+            const winnerName = standupOrderList.firstElementChild?.textContent.trim() || 'Done';
+            setRaceStatus('finished', `Winner: 🏆 ${winnerName}`);
+            cancelAnimationFrame(animationFrameId);
+        } else {
+            animationFrameId = requestAnimationFrame(raceTick);
+        }
+    }
+
+    /** ====== Interactions ====== */
+    if (trackStyleSelect) {
+        trackStyleSelect.addEventListener('change', (event) => {
+            saveTrackStyle(event.target.value);
+        });
+    }
+
+    if (vehicleStyleSelect) {
+        vehicleStyleSelect.addEventListener('change', (event) => {
+            const value = event.target.value;
+            saveVehicleStyle(value);
+            currentVehicleStyle = value;
+            if (!raceInProgress) {
+                setupRacers();
+            }
+        });
+    }
+
+    if (shuffleLanesBtn) {
+        shuffleLanesBtn.addEventListener('click', () => {
+            if (raceInProgress || originalNames.length < 2) return;
+            for (let i = originalNames.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [originalNames[i], originalNames[j]] = [originalNames[j], originalNames[i]];
+            }
+            saveNamesToStorage();
             setupRacers();
-        </script>
+        });
+    }
+
+    if (copyResultsBtn) {
+        copyResultsBtn.addEventListener('click', async () => {
+            const names = Array.from(standupOrderList.children)
+                .map((el, i) => `${i + 1}. ${el.textContent.trim()}`);
+            if (!names.length) return;
+            try {
+                await navigator.clipboard.writeText(names.join('\n'));
+                copyResultsBtn.textContent = '✓ Copied!';
+                setTimeout(() => {
+                    copyResultsBtn.textContent = '📋 Copy Order';
+                }, 1800);
+            } catch {
+                copyResultsBtn.textContent = 'Copy failed';
+            }
+        });
+    }
+
+    /** ====== Event wiring ====== */
+    startRaceBtn.addEventListener('click', () => {
+        if (raceInProgress) return;
+        setupRacers(); // fresh run each time
+        raceInProgress = true;
+        lastFrameTime = 0;
+        startRaceBtn.disabled = true;
+        if (shuffleLanesBtn) shuffleLanesBtn.disabled = true;
+        startRaceBtn.textContent = '🚦 Racing...';
+        setRaceStatus('racing', `Racing · 0/${racersData.length} Finished`);
+        animationFrameId = requestAnimationFrame(raceTick);
+    });
+
+    /** ====== Init ====== */
+    loadNamesFromStorage();
+    loadTrackStyle();
+    currentVehicleStyle = loadVehicleStyle();
+    setupRacers();
+</script>
