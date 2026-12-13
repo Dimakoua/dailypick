@@ -1,0 +1,104 @@
+---
+layout: base_app.njk
+title: "Yes or No Wheel – Free Instant Decision Spinner | Daily Pick"
+description: "Spin the Yes or No wheel for instant, unbiased decisions. Free, ad-free, no sign-up required—switch between Yes/No and Yes/No/Maybe modes on desktop or mobile."
+keywords: "yes or no wheel, yes or no spinner, decision wheel, yes no maybe wheel, random decision maker, spin the wheel yes or no, daily pick"
+canonical: "https://dailypick.dev/apps/yes-or-no-wheel/"
+ogImageAlt: "Yes or No decision wheel ready to spin on Daily Pick"
+appStyles: |
+  <link href="/apps/wheel/style.css" rel="stylesheet" />
+headExtra: |
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Yes or No Wheel",
+    "operatingSystem": "All",
+    "applicationCategory": "UtilitiesApplication",
+    "browserRequirements": "Requires JavaScript. Requires HTML5.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does the Yes or No Wheel work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Click Spin the Wheel to randomly land on Yes or No (or switch to Yes / No / Maybe mode). Every spin uses unbiased randomization right in your browser with no sign-up required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I add custom options instead of Yes or No?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. If you want to enter your own custom choices, names, or giveaway entries, try our full Spin the Wheel tool."
+        }
+      }
+    ]
+  }
+  </script>
+---
+  <main data-page-type="randomizer" class="wheel-page" id="main">
+    <header class="page-hero">
+      <h1>Yes or No Wheel</h1>
+      <p>Need a quick, unbiased answer? Spin the Yes or No wheel—free, instant, and no sign-up required.</p>
+    </header>
+
+    <section class="wheel-stage" aria-label="Yes or No Wheel Spinner">
+      <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1rem;">
+        <button type="button" id="modeYesNo" class="btn btn-secondary">Yes / No</button>
+        <button type="button" id="modeYesNoMaybe" class="btn btn-secondary">Yes / No / Maybe</button>
+      </div>
+      <div class="wheel-canvas-wrap">
+        <canvas id="wheel" width="420" height="420" aria-label="Yes or No decision wheel"></canvas>
+      </div>
+      <div class="wheel-controls">
+        <button type="button" id="spinBtn" class="btn btn-primary">Spin the Wheel</button>
+      </div>
+      <div id="winner" class="winner-banner" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="/assets/js/wheel-engine.js"></script>
+  <script>
+    (function () {
+      var YES_NO = ['Yes', 'No', 'Yes', 'No'];
+      var YES_NO_MAYBE = ['Yes', 'No', 'Maybe', 'Yes', 'No', 'Maybe'];
+
+      var engine = FoodWheelEngine.init({
+        canvasSelector: '#wheel',
+        spinButtonSelector: '#spinBtn',
+        winnerSelector: '#winner',
+        defaultItems: YES_NO,
+        resultFormatter: function (selectedItem) {
+          return '🎯 Answer: ' + selectedItem + '!';
+        },
+        enableCanvasClick: true,
+        removeAfterSelection: false
+      });
+
+      var btnYesNo = document.getElementById('modeYesNo');
+      var btnYesNoMaybe = document.getElementById('modeYesNoMaybe');
+
+      if (btnYesNo && engine && typeof engine.setItems === 'function') {
+        btnYesNo.addEventListener('click', function () {
+          engine.setItems(YES_NO);
+        });
+      }
+      if (btnYesNoMaybe && engine && typeof engine.setItems === 'function') {
+        btnYesNoMaybe.addEventListener('click', function () {
+          engine.setItems(YES_NO_MAYBE);
+        });
+      }
+    })();
+  </script>
